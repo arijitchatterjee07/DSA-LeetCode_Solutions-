@@ -1,23 +1,23 @@
 class Solution {
     public int[] smallerNumbersThanCurrent(int[] nums) {
-        int[] x = new int[101];
-        int n = nums.length;
-        for (int i = 0; i < n; i++) 
-        {
-            x[nums[i]]++;
+        int[] count = new int[101];
+        int[] res = new int[nums.length];
+        
+        for (int i =0; i < nums.length; i++) {
+            count[nums[i]]++;
         }
-        for (int i = 1; i < 101; i++) 
-        {
-            x[i] += x[i - 1];
+        
+        for (int i = 1 ; i <= 100; i++) {
+            count[i] += count[i-1];    
         }
-        int[] ans = new int[n];
-        for (int i = 0; i < n; i++) 
-        {
-            if (nums[i] != 0) 
-                ans[i] = x[nums[i] - 1];
+        
+        for (int i = 0; i < nums.length; i++) {
+            if (nums[i] == 0)
+                res[i] = 0;
             else 
-                ans[i] = 0;
+                res[i] = count[nums[i] - 1];
         }
-        return ans;
+        
+        return res;        
     }
 }
