@@ -1,7 +1,8 @@
 class Solution {
     public long maxProduct(int[] nums) {
         long a=0,b=0;
-        for (int x:nums) {
+        for (int x:nums) 
+        {
             x=Math.abs(x);
             if (x > a) 
             {
