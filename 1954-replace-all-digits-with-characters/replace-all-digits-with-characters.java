@@ -1,19 +1,11 @@
 class Solution {
     public String replaceDigits(String s) {
-        StringBuilder sb = new StringBuilder();
-        for (int i=0;i<s.length();i++) 
+        char[] ch = s.toCharArray();
+        for (int i=1;i<ch.length;i+=2) 
         {
-            if (i%2 == 0) 
-            {
-                sb.append(s.charAt(i));
-            } 
-            else 
-            {
-                char prev=s.charAt(i-1);
-                int shift=s.charAt(i)-'0';
-                sb.append((char)(prev+shift));
-            }
+            int shift=ch[i]-'0';
+            ch[i]=(char)(ch[i-1]+shift);
         }
-        return sb.toString();
+        return new String(ch);
     }
 }
